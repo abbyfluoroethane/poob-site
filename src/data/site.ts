@@ -159,6 +159,17 @@ export const companies = [
 export type Company = (typeof companies)[number]['name'];
 
 /**
+ * The big quote on the home page. The second sentence is in the serif. The
+ * speaker is not a named person or company.
+ */
+export const homeQuote = {
+  first: 'We needed it.',
+  second: 'poob had it.',
+  role: 'Founder',
+  from: 'YC W27',
+} as const;
+
+/**
  * Customer stories. The quotes are invented. The companies are from the logo
  * row, by decision of the owner. Each role is a joke title and not a real job
  * title such as "Founder", so that no quote is put on a real person who can be
