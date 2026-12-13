@@ -33,8 +33,10 @@ jobs:
         env:
           ORIGIN: ${{ steps.pages.outputs.origin }}
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
+        # GitHub Pages serves HTTPS. The settings give "http" until the
+        # certificate for a new custom domain is ready, so make it "https".
         run: |
-          echo "SITE_URL=$ORIGIN" >> "$GITHUB_ENV"
+          echo "SITE_URL=${ORIGIN/#http:/https:}" >> "$GITHUB_ENV"
           echo "BASE_PATH=$BASE_PATH" >> "$GITHUB_ENV"
 
       # The official Astro action. It sets up pnpm and Node, installs, runs the

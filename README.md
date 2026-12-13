@@ -97,7 +97,17 @@ The QR code contains the site URL of the build. Print the posters from the deplo
 
 The workflow reads the origin and the base path from the Pages settings and gives them to the build as `SITE_URL` and `BASE_PATH`. The same code is correct at `https://<user>.github.io/<repo>/` and on a custom domain. Without these variables, the build uses `https://poob.sh` and `/`.
 
-To use `poob.sh`, add the domain in **Settings → Pages → Custom domain** and point the DNS records to GitHub Pages. No `CNAME` file is necessary with a GitHub Actions deploy.
+The custom domain is `poob.sh`. It is set in **Settings → Pages → Custom domain**. No `CNAME` file is necessary with a GitHub Actions deploy. The DNS records for the domain are:
+
+| Type | Host | Value |
+|---|---|---|
+| A | `@` | `185.199.108.153` |
+| A | `@` | `185.199.109.153` |
+| A | `@` | `185.199.110.153` |
+| A | `@` | `185.199.111.153` |
+| CNAME | `www` | `abbyfluoroethane.github.io.` |
+
+When the certificate is ready, set **Enforce HTTPS** in the same settings.
 
 Each internal link goes through `href()` in `src/lib/url.ts`. Do not write a root-relative link by hand, or it breaks on a project path.
 
