@@ -138,53 +138,90 @@ export const faqGroups: ReadonlyArray<{ title: string; items: readonly Question[
 ];
 
 /**
- * Customer stories. These customers are not real. Do not put a quote next to
- * the name of a real company.
+ * The companies in the "Trusted by teams at" row, in order. They are real
+ * companies, by decision of the owner. The logos are in CompanyLogo.astro.
  */
-export const stories = [
-  {
-    customer: 'tubu',
-    stat: '100%',
-    statLabel: 'of it. On poob.',
-    quote: 'We needed it. poob had it.',
-    role: 'Founder',
-  },
-  {
-    customer: 'heebee',
-    stat: 'Zero',
-    statLabel: 'hires. poob has it.',
-    quote: 'We stopped hiring. poob has it for us.',
-    role: 'Founding Founder',
-  },
-  {
-    customer: 'dippy',
-    stat: 'Two',
-    statLabel: 'poobs. One is the second poob.',
-    quote: 'One poob was good. We got a second poob.',
-    role: 'Head of poob',
-  },
-  {
-    customer: 'weeno',
-    stat: 'One',
-    statLabel: 'poob. Every team.',
-    quote: 'Every workflow. Every team. One poob.',
-    role: 'Founder',
-  },
-  {
-    customer: 'gumpy',
-    stat: '$40',
-    statLabel: 'for each founder, each month.',
-    quote: 'Simple pricing. Probably.',
-    role: 'Founder',
-  },
-  {
-    customer: 'pheebo',
-    stat: '99.99%',
-    statLabel: 'poobtime.',
-    quote: "It's on poob. It stays on poob.",
-    role: 'Staff Shitposter',
-  },
+export const companies = [
+  { name: 'poob', url: '/' },
+  { name: 'exe.dev', url: 'https://exe.dev/' },
+  { name: 'Vercel', url: 'https://vercel.com/' },
+  { name: 'T3 Code', url: 'https://t3.codes/' },
+  { name: 'Cluely', url: 'https://cluely.com/' },
+  { name: 'Anthropic', url: 'https://www.anthropic.com/' },
+  { name: 'T3 Chat', url: 'https://t3.chat/' },
+  { name: 'DeepSeek', url: 'https://www.deepseek.com/' },
+  { name: 'Thinking Machines', url: 'https://thinkingmachines.ai/' },
+  { name: 'Blacksmith', url: 'https://www.blacksmith.sh/' },
+  { name: 'BART', url: 'https://www.bart.gov/' },
+  { name: 'Clipper', url: 'https://www.clippercard.com/' },
 ] as const;
+
+export type Company = (typeof companies)[number]['name'];
+
+/**
+ * Customer stories. The quotes are invented. The companies are from the logo
+ * row, by decision of the owner. Each role is a joke title and not a real job
+ * title such as "Founder", so that no quote is put on a real person who can be
+ * identified.
+ *
+ * The quotes are in a plain, spoken voice, not the poob voice. They do not
+ * say what poob does, and they make no claim about the company itself.
+ */
+export const stories: ReadonlyArray<{
+  customer: Company;
+  role: string;
+  quote: string;
+  stat: string;
+  statLabel: string;
+}> = [
+  {
+    customer: 'exe.dev',
+    role: 'Head of poob',
+    quote:
+      "Onboarding took an afternoon. I couldn't tell you exactly what changed, but nobody wants to go back.",
+    stat: '100%',
+    statLabel: 'of the team on it in week one',
+  },
+  {
+    customer: 'Anthropic',
+    role: "Dario's Horse",
+    quote: "I'm a horse, so nobody asked me before we bought it. I have no notes. It works.",
+    stat: 'Zero',
+    statLabel: 'complaints from the stable',
+  },
+  {
+    customer: 'Vercel',
+    role: 'Second poob',
+    quote:
+      "They brought me in as the second one. The first one showed me around. It's a good place to be a poob.",
+    stat: 'Two',
+    statLabel: 'poobs, side by side',
+  },
+  {
+    customer: 'Blacksmith',
+    role: 'Head of Founder Mode',
+    quote:
+      "Every team here uses it for something different. I've stopped asking what, and they've stopped asking me for budget.",
+    stat: 'One',
+    statLabel: 'tool the whole company agrees on',
+  },
+  {
+    customer: 'Cluely',
+    role: 'Head of Probably',
+    quote:
+      'The pricing page said forty dollars. The invoice said forty dollars. I keep waiting for the catch.',
+    stat: '$40',
+    statLabel: 'per founder, per month',
+  },
+  {
+    customer: 'T3 Chat',
+    role: 'Staff Shitposter',
+    quote:
+      "It hasn't gone down once. I only remember we have it when someone asks what it is, and then I change the subject.",
+    stat: '99.99%',
+    statLabel: 'uptime, by our own count',
+  },
+];
 
 /** Approved lines. New copy comes from this list. */
 export const lines = [

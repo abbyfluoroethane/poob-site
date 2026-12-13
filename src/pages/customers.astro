@@ -1,5 +1,6 @@
 ---
 import Base from '@/layouts/Base.astro';
+import CompanyLogo from '@/components/CompanyLogo.astro';
 import LogoSet from '@/components/LogoSet.astro';
 import PageHero from '@/components/PageHero.astro';
 import { Button } from '@/components/ui/button';
@@ -33,20 +34,22 @@ import { stories } from '@/data/site';
       <h2 id="stories-heading" class="heading reveal mb-8">
         Stories. <span class="serif-accent">On poob.</span>
       </h2>
+      <!--
+        A story card has three type sizes: the quote (20px), the number (36px)
+        and the small text (15px). The quote is the main thing. The logo is at
+        the top and the number is at the bottom.
+      -->
       <ul class="grid gap-5 md:grid-cols-2">
         {
           stories.map((story) => (
             <li class="reveal">
-              <Card.Root class="h-full">
-                <Card.Header class="gap-2">
-                  <p class="text-[clamp(48px,7vw,80px)] font-bold leading-none tracking-[-0.055em]">
-                    {story.stat}
-                  </p>
-                  <Card.Description class="text-[15px]">{story.statLabel}</Card.Description>
+              <Card.Root class="h-full gap-6">
+                <Card.Header class="flex h-10 items-center text-foreground">
+                  <CompanyLogo name={story.customer} />
                 </Card.Header>
-                <Card.Content class="mt-auto gap-4 border-t border-border pt-(--card-spacing)">
+                <Card.Content>
                   <figure class="flex flex-col gap-4">
-                    <blockquote class="text-2xl font-bold leading-[1.15] tracking-[-0.035em]">
+                    <blockquote class="text-pretty text-xl font-medium leading-[1.4] tracking-[-0.01em]">
                       “{story.quote}”
                     </blockquote>
                     <figcaption class="text-[15px] text-muted-foreground">
@@ -54,6 +57,10 @@ import { stories } from '@/data/site';
                     </figcaption>
                   </figure>
                 </Card.Content>
+                <Card.Footer class="mt-auto flex-wrap items-baseline gap-x-3 gap-y-1 border-t border-border">
+                  <span class="text-4xl font-bold leading-none tracking-[-0.045em]">{story.stat}</span>
+                  <span class="text-[15px] text-muted-foreground">{story.statLabel}</span>
+                </Card.Footer>
               </Card.Root>
             </li>
           ))

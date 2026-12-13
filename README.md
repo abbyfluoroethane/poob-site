@@ -38,7 +38,7 @@ You need Node 22.23.4 or later and pnpm 10.
 |---|---|
 | `/` | The home page. A full-viewport hero, then the sections of the style guide. |
 | `/product/` | Four product rows, each with a picture. |
-| `/customers/` | The logo row and six customer stories. The customers in the stories are not real. |
+| `/customers/` | The logo row and six customer stories. |
 | `/pricing/` | The plans, a comparison table and pricing questions. |
 | `/faq/` | All the questions, in groups. |
 | `/news/` | News posts. The badge in the home hero opens the newest post. |
@@ -161,7 +161,7 @@ The full sheet is at `/brand/` (the page has no link from the site). The rules t
 - Do not say what poob does. If a line needs an answer, the answer is "poob has it for you."
 - Write short sentences. End each one with a period. Do not use an exclamation mark or an emoji.
 - Write a big number below 10 as a word: "Six", not "6". Prices and small text keep the numeral.
-- Do not name real companies, real investors or real people on the site. The one exception is the "Trusted by teams at" row, which shows real company logos by decision of the owner. The logo files are in `src/assets/logos/`.
+- Do not name real companies, real investors or real people on the site. The exceptions, by decision of the owner: the "Trusted by teams at" row shows real company logos (the files are in `src/assets/logos/`), and the customer stories name companies from that row. One story role is "Dario's Horse".
 - Text on Runway (`#FF5A1F`) is always Founder Black (`#111110`).
 - Use Runway in three places for each screen at most. Do not use gradients, glows or shadows.
 - The switch moves in 150 ms. The other motion is in the list in "Motion" above. Do not add more without a decision of the owner.
