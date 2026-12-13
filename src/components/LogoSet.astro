@@ -1,0 +1,117 @@
+---
+/**
+ * The logos for the "Trusted by teams at" row, as list items. They are real
+ * company logos, by decision of the owner. This is the one exception to the
+ * rule that the site does not name real companies.
+ *
+ * Each logo is one color and takes the text color, so the row is correct in
+ * the two themes. Each one is a link to the company. The source files are in
+ * src/assets/logos/.
+ *
+ * The first logo is poob. poob trusts poob. It opens the home page.
+ *
+ * Two logos are part text. "T3 Code" and "T3 Chat" are the T3 mark and a word,
+ * as on t3.codes. The Thinking Machines logo is text on its site, in a font
+ * that this site does not have, so here it is text in the site font.
+ *
+ * The BART logo is the "ba" mark without its tile. The "a" is blue in the
+ * original. Here it is lighter, so that the two letters stay apart.
+ */
+import Anthropic from '@/assets/logos/anthropic.svg';
+import Bart from '@/assets/logos/bart.svg';
+import Blacksmith from '@/assets/logos/blacksmith.svg';
+import Clipper from '@/assets/logos/clipper.svg';
+import Cluely from '@/assets/logos/cluely.svg';
+import DeepSeek from '@/assets/logos/deepseek.svg';
+import ExeDev from '@/assets/logos/exe-dev.svg';
+import T3 from '@/assets/logos/t3.svg';
+import Vercel from '@/assets/logos/vercel.svg';
+import { href } from '@/lib/url';
+
+interface Props {
+  /** A copy for the moving row. It is out of the tab order. */
+  copy?: boolean;
+}
+
+const { copy = false } = Astro.props;
+
+const link = {
+  target: '_blank',
+  rel: 'noopener',
+  tabindex: copy ? -1 : undefined,
+  class:
+    'inline-flex min-h-11 items-center no-underline transition-colors duration-150 hover:text-foreground',
+};
+
+// The T3 mark is as tall as a capital letter of the word next to it.
+const t3 = 'inline-flex items-baseline gap-[0.25em] text-[26px] font-medium leading-none tracking-[-0.025em]';
+---
+
+<li>
+  <a href={href('/')} aria-label="poob" tabindex={link.tabindex} class={link.class}>
+    <span aria-hidden="true" class="wordmark text-[30px]">poob</span>
+  </a>
+</li>
+<li>
+  <a href="https://exe.dev/" aria-label="exe.dev" {...link}>
+    <ExeDev aria-hidden="true" class="h-9 w-auto" />
+  </a>
+</li>
+<li>
+  <a href="https://vercel.com/" aria-label="Vercel" {...link}>
+    <Vercel aria-hidden="true" class="h-[22px] w-auto" />
+  </a>
+</li>
+<li>
+  <a href="https://t3.codes/" aria-label="T3 Code" {...link}>
+    <span class={t3}>
+      <T3 aria-hidden="true" class="h-[1cap] w-auto shrink-0" />
+      <span aria-hidden="true">Code</span>
+    </span>
+  </a>
+</li>
+<li>
+  <a href="https://cluely.com/" aria-label="Cluely" {...link}>
+    <Cluely aria-hidden="true" class="h-[26px] w-auto" />
+  </a>
+</li>
+<li>
+  <a href="https://www.anthropic.com/" aria-label="Anthropic" {...link}>
+    <Anthropic aria-hidden="true" class="h-4 w-auto" />
+  </a>
+</li>
+<li>
+  <a href="https://t3.chat/" aria-label="T3 Chat" {...link}>
+    <span class={t3}>
+      <T3 aria-hidden="true" class="h-[1cap] w-auto shrink-0" />
+      <span aria-hidden="true">Chat</span>
+    </span>
+  </a>
+</li>
+<li>
+  <a href="https://www.deepseek.com/" aria-label="DeepSeek" {...link}>
+    <DeepSeek aria-hidden="true" class="h-[26px] w-auto" />
+  </a>
+</li>
+<li>
+  <a href="https://thinkingmachines.ai/" aria-label="Thinking Machines" {...link}>
+    <span aria-hidden="true" class="text-[17px] font-medium leading-none tracking-[0.02em] whitespace-nowrap uppercase">
+      Thinking Machines
+    </span>
+  </a>
+</li>
+<li>
+  <a href="https://www.blacksmith.sh/" aria-label="Blacksmith" {...link}>
+    <Blacksmith aria-hidden="true" class="h-[15px] w-auto" />
+  </a>
+</li>
+<li>
+  <a href="https://www.bart.gov/" aria-label="BART" {...link}>
+    <Bart aria-hidden="true" class="h-[30px] w-auto" />
+  </a>
+</li>
+<li>
+  <a href="https://www.clippercard.com/" aria-label="Clipper" {...link}>
+    <Clipper aria-hidden="true" class="h-[34px] w-auto" />
+  </a>
+</li>

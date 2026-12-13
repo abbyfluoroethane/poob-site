@@ -1,0 +1,34 @@
+---
+import * as Card from '@/components/ui/card';
+
+const rows = [
+  { role: 'Founder', has: 'You.' },
+  { role: 'Engineering', has: 'poob has it.' },
+  { role: 'Design', has: 'poob has it.' },
+  { role: 'Sales', has: 'poob has it.' },
+  { role: 'Hiring', has: 'Stop hiring.' },
+];
+---
+
+<Card.Root>
+  <Card.Header>
+    <Card.Title
+      level={3}
+      class="text-xs leading-none font-semibold tracking-[0.08em] text-muted-foreground uppercase"
+    >
+      Your team
+    </Card.Title>
+  </Card.Header>
+  <Card.Content class="gap-0">
+    <dl>
+      {
+        rows.map((row, index) => (
+          <div class="flex min-h-14 items-center justify-between gap-4 border-b border-border last:border-b-0">
+            <dt class="text-lg font-semibold tracking-[-0.02em]">{row.role}</dt>
+            <dd class:list={[index === 0 ? 'font-semibold' : 'text-muted-foreground']}>{row.has}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </Card.Content>
+</Card.Root>

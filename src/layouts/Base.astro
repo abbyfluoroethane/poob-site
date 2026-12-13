@@ -1,0 +1,112 @@
+---
+import { Font } from 'astro:assets';
+import '@/styles/global.css';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import Signup from '@/components/Signup.astro';
+import { site } from '@/data/site';
+import { absolute, href } from '@/lib/url';
+
+interface Props {
+  /** The page name. The layout adds the brand. Omit it on the home page. */
+  title?: string;
+  description?: string;
+  /** Set to false for pages that search engines must not list. */
+  index?: boolean;
+  /** Set to false to remove the signup band above the footer. */
+  signup?: boolean;
+}
+
+const { title, description = site.description, index = true, signup = true } = Astro.props;
+const fullTitle = title ? `${title} — poob` : 'poob — poob has it for you.';
+// `Astro.url.pathname` includes the base path.
+const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+const shareImage = absolute('/og.png', Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {!index && <meta name="robots" content="noindex" />}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="poob" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="poob has it for you." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={shareImage} />
+
+    <link rel="icon" href={href('/favicon.svg')} type="image/svg+xml" />
+    <link rel="icon" href={href('/favicon.png')} type="image/png" sizes="48x48" />
+    <link rel="apple-touch-icon" href={href('/apple-touch-icon.png')} />
+    <link rel="sitemap" href={href('/sitemap-index.xml')} />
+    <meta name="theme-color" content="#FAFAF7" />
+
+    <Font cssVariable="--font-inter-tight" preload />
+    <Font cssVariable="--font-instrument-serif" preload />
+
+    <!--
+      Set the theme before the first paint. Follow the system theme until the
+      visitor selects one. The selection is stored in localStorage.
+    -->
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        var system = window.matchMedia('(prefers-color-scheme: dark)');
+        function stored() {
+          try {
+            var value = localStorage.getItem('poob-theme');
+            return value === 'dark' || value === 'light' ? value : null;
+          } catch (error) {
+            return null;
+          }
+        }
+        function apply(theme) {
+          var dark = theme === 'dark';
+          root.classList.toggle('dark', dark);
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', dark ? '#111110' : '#FAFAF7');
+        }
+        apply(stored() || (system.matches ? 'dark' : 'light'));
+        system.addEventListener('change', function (event) {
+          if (!stored()) apply(event.matches ? 'dark' : 'light');
+        });
+        window.poobTheme = {
+          toggle: function () {
+            var next = root.classList.contains('dark') ? 'light' : 'dark';
+            try {
+              localStorage.setItem('poob-theme', next);
+            } catch (error) {}
+            apply(next);
+          },
+        };
+      })();
+    </script>
+  </head>
+  <body class="flex min-h-dvh flex-col">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-primary focus:px-5 focus:py-3 focus:text-[15px] focus:font-semibold focus:text-primary-foreground"
+    >
+      Skip to content
+    </a>
+    <Header />
+    <main id="main" class="flex-1">
+      <slot />
+      {signup && <Signup />}
+    </main>
+    <Footer />
+  </body>
+</html>

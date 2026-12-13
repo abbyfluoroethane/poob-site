@@ -1,0 +1,64 @@
+---
+import Base from '@/layouts/Base.astro';
+import LogoSet from '@/components/LogoSet.astro';
+import PageHero from '@/components/PageHero.astro';
+import { Button } from '@/components/ui/button';
+import * as Card from '@/components/ui/card';
+import { Separator } from '@/components/ui/separator';
+import { stories } from '@/data/site';
+---
+
+<Base title="Customers" description="Live the poob life. Teams have it. It's on poob.">
+  <PageHero>
+    <Fragment slot="title">Live the<br /><span class="serif-accent">poob life.</span></Fragment>
+    Teams have it. It's on poob.
+    <Fragment slot="actions">
+      <Button variant="brand" size="lg" href="#get">Go Founder Mode</Button>
+    </Fragment>
+  </PageHero>
+
+  <Separator />
+  <section aria-labelledby="trusted-label" class="py-14">
+    <div class="wrap flex flex-col gap-6">
+      <h2 id="trusted-label" class="label">Trusted by teams at</h2>
+      <ul class="flex flex-wrap items-center gap-x-16 gap-y-3 text-muted-foreground">
+        <LogoSet />
+      </ul>
+    </div>
+  </section>
+
+  <Separator />
+  <section aria-labelledby="stories-heading" class="py-[72px]">
+    <div class="wrap">
+      <h2 id="stories-heading" class="heading reveal mb-8">
+        Stories. <span class="serif-accent">On poob.</span>
+      </h2>
+      <ul class="grid gap-5 md:grid-cols-2">
+        {
+          stories.map((story) => (
+            <li class="reveal">
+              <Card.Root class="h-full">
+                <Card.Header class="gap-2">
+                  <p class="text-[clamp(48px,7vw,80px)] font-bold leading-none tracking-[-0.055em]">
+                    {story.stat}
+                  </p>
+                  <Card.Description class="text-[15px]">{story.statLabel}</Card.Description>
+                </Card.Header>
+                <Card.Content class="mt-auto gap-4 border-t border-border pt-(--card-spacing)">
+                  <figure class="flex flex-col gap-4">
+                    <blockquote class="text-2xl font-bold leading-[1.15] tracking-[-0.035em]">
+                      “{story.quote}”
+                    </blockquote>
+                    <figcaption class="text-[15px] text-muted-foreground">
+                      <span class="font-semibold text-foreground">{story.role}</span>, {story.customer}
+                    </figcaption>
+                  </figure>
+                </Card.Content>
+              </Card.Root>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</Base>

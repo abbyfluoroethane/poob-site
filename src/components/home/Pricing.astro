@@ -1,0 +1,19 @@
+---
+import PricingCards from '@/components/PricingCards.astro';
+import { Button } from '@/components/ui/button';
+import { Separator } from '@/components/ui/separator';
+import { href } from '@/lib/url';
+---
+
+<Separator />
+<section id="pricing" class="py-[72px]">
+  <div class="wrap">
+    <div class="reveal mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
+      <h2 class="heading">
+        Simple pricing. <span class="serif-accent">Probably.</span>
+      </h2>
+      <Button variant="outline" href={href('/pricing/')}>Compare the plans</Button>
+    </div>
+    <PricingCards />
+  </div>
+</section>

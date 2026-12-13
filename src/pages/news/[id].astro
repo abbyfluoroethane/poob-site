@@ -1,0 +1,45 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { render } from 'astro:content';
+import ArrowLeft from '@lucide/svelte/icons/arrow-left';
+import Base from '@/layouts/Base.astro';
+import { Button } from '@/components/ui/button';
+import { Separator } from '@/components/ui/separator';
+import { formatDate, getNews } from '@/lib/news';
+import { href } from '@/lib/url';
+
+export const getStaticPaths = (async () => {
+  const posts = await getNews();
+  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+}) satisfies GetStaticPaths;
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<Base title={post.data.title} description={post.data.summary}>
+  <article>
+    <header class="wrap flex flex-col items-start gap-6 pb-14 pt-[72px] md:pt-[88px]">
+      <p class="label fade-in">
+        {post.data.place} · <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+      </p>
+      <h1
+        class="fade-up max-w-[1000px] text-[clamp(44px,8vw,96px)] font-bold leading-[0.95] tracking-[-0.055em]"
+        style="--delay: 60ms"
+      >
+        {post.data.title}
+      </h1>
+    </header>
+
+    <Separator />
+    <div class="wrap py-14">
+      <div class="prose">
+        <Content />
+      </div>
+      <Button variant="outline" href={href('/news/')} class="mt-12">
+        <ArrowLeft class="size-4" aria-hidden="true" />
+        All news
+      </Button>
+    </div>
+  </article>
+</Base>

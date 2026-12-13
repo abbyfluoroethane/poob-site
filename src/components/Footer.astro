@@ -1,0 +1,47 @@
+---
+import { Separator } from '@/components/ui/separator';
+import { footerColumns, site } from '@/data/site';
+import { href } from '@/lib/url';
+---
+
+<Separator />
+<footer class="pb-4 pt-14">
+  <div class="wrap">
+    <div class="grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-[minmax(0,1.6fr)_repeat(3,minmax(0,1fr))]">
+      <div class="col-span-2 flex max-w-[400px] flex-col gap-2 md:col-span-1">
+        <p class="font-semibold">{site.domain}</p>
+        <address class="text-sm not-italic text-muted-foreground">
+          {site.address.map((line) => <span class="block">{line}</span>)}
+        </address>
+      </div>
+
+      {
+        footerColumns.map((column) => (
+          <nav aria-label={column.title}>
+            <h2 class="label mb-2">{column.title}</h2>
+            <ul class="-mx-2 flex flex-col text-[15px] font-medium">
+              {column.links.map((link) => (
+                <li>
+                  <a
+                    href={href(link.path)}
+                    class="inline-flex min-h-11 items-center px-2 no-underline hover:underline"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))
+      }
+    </div>
+
+    <!--
+      The wordmark fills the width of the page. "poob" is 2.12em wide, so
+      46cqw makes it 97% of the container.
+    -->
+    <div class="@container mt-10">
+      <p class="wordmark select-none pb-[0.14em] text-[46cqw] leading-[0.9]" aria-hidden="true">poob</p>
+    </div>
+  </div>
+</footer>

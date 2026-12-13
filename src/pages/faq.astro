@@ -1,0 +1,30 @@
+---
+import Base from '@/layouts/Base.astro';
+import FaqAccordion from '@/components/FaqAccordion.svelte';
+import PageHero from '@/components/PageHero.astro';
+import { Separator } from '@/components/ui/separator';
+import { faqGroups } from '@/data/site';
+---
+
+<Base title="FAQ" description="Questions. poob has it for you.">
+  <PageHero>
+    <Fragment slot="title">Questions.<br /><span class="serif-accent">poob has it.</span></Fragment>
+    You have questions. poob has it for you.
+  </PageHero>
+
+  {
+    faqGroups.map((group) => (
+      <>
+        <Separator />
+        <section aria-labelledby={`faq-${group.title}`} class="py-14">
+          <div class="wrap grid gap-x-12 gap-y-6 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+            <h2 id={`faq-${group.title}`} class="heading">
+              {group.title}.
+            </h2>
+            <FaqAccordion items={group.items} name={group.title} client:visible />
+          </div>
+        </section>
+      </>
+    ))
+  }
+</Base>

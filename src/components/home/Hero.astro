@@ -1,0 +1,65 @@
+---
+import ChevronDown from '@lucide/svelte/icons/chevron-down';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import Logos from '@/components/home/Logos.astro';
+import { href } from '@/lib/url';
+
+interface Props {
+  /** The news post that the badge opens. */
+  news: { title: string; path: string };
+}
+
+const { news } = Astro.props;
+---
+
+<!--
+  The hero fills the viewport below the header. The logo row is at the bottom
+  of it, above the fold. On load, the parts come in one after the other:
+  badge, headline words, buttons, logo row, scroll cue.
+  When the page scrolls, the text moves up and fades.
+-->
+<section class="flex min-h-[calc(100svh-var(--header-height))] flex-col">
+  <div class="wrap drift-out flex flex-1 flex-col items-center justify-center gap-6 py-6 text-center">
+    <Badge
+      href={href(news.path)}
+      variant="brand"
+      class="fade-in min-h-11 gap-2 px-5 text-[15px] font-semibold no-underline"
+      style="--delay: 50ms"
+    >
+      <span class="font-bold">News</span>
+      <span aria-hidden="true">•</span>
+      {news.title}
+    </Badge>
+
+    <!--
+      The size follows the width, as in the style guide, and also the height
+      of the viewport, so that the hero fits on a short screen.
+    -->
+    <h1 class="display" style="font-size: clamp(56px, min(11vw, 16svh), 128px)">
+      <!-- The words are on one line of source so that the spaces stay between them. -->
+      <span class="line-clip">
+        <span class="rise" style="--delay: 150ms">poob</span> <span class="rise" style="--delay: 240ms">has</span> <span class="rise" style="--delay: 330ms">it</span>
+      </span>
+      <span class="line-clip">
+        <span class="rise serif-accent leading-[0.864]" style="--delay: 560ms">for you.</span>
+      </span>
+    </h1>
+
+    <div class="fade-up mt-4 flex flex-wrap justify-center gap-3" style="--delay: 950ms">
+      <Button variant="brand" size="lg" href="#get">Go Founder Mode</Button>
+      <Button variant="outline" size="lg" href={href('/pricing/')}>Talk to sales</Button>
+    </div>
+  </div>
+
+  <Logos class="fade-in" style="--delay: 1250ms" />
+
+  <a
+    href="#product"
+    aria-label="Scroll for more"
+    class="fade-in mx-auto mb-3 mt-3 inline-flex size-11 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors duration-150 hover:text-foreground"
+    style="--delay: 1700ms"
+  >
+    <ChevronDown class="bob size-6" aria-hidden="true" />
+  </a>
+</section>

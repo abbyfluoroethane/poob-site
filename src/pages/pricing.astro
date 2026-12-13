@@ -1,0 +1,78 @@
+---
+import Check from '@lucide/svelte/icons/check';
+import Minus from '@lucide/svelte/icons/minus';
+import Base from '@/layouts/Base.astro';
+import FaqAccordion from '@/components/FaqAccordion.svelte';
+import PageHero from '@/components/PageHero.astro';
+import PricingCards from '@/components/PricingCards.astro';
+import { Separator } from '@/components/ui/separator';
+import * as Table from '@/components/ui/table';
+import { comparison, plans, pricingFaqs } from '@/data/site';
+---
+
+<Base title="Pricing" description="Simple pricing. Probably. Seed is $0. Founder Mode is $40 for each founder.">
+  <PageHero>
+    <Fragment slot="title">Simple pricing.<br /><span class="serif-accent">Probably.</span></Fragment>
+    Seed is $0. Founder Mode is $40 for each founder, each month. Enterprise is custom.
+  </PageHero>
+
+  <section aria-labelledby="plans-heading" class="pb-[72px]">
+    <div class="wrap">
+      <h2 id="plans-heading" class="sr-only">Plans</h2>
+      <PricingCards />
+    </div>
+  </section>
+
+  <Separator />
+  <section aria-labelledby="compare-heading" class="py-[72px]">
+    <div class="wrap">
+      <h2 id="compare-heading" class="heading reveal mb-8">Compare the plans.</h2>
+      <Table.Root class="reveal text-[13px] sm:text-[15px]">
+        <Table.Header>
+          <Table.Row class="border-border hover:bg-transparent">
+            <Table.Head class="h-14 px-0"><span class="sr-only">Feature</span></Table.Head>
+            {plans.map((plan) => <Table.Head class="h-14 w-[21%] px-1.5 text-[13px] leading-tight font-bold whitespace-normal sm:px-3 sm:text-base">{plan.name}</Table.Head>)}
+          </Table.Row>
+        </Table.Header>
+        <Table.Body>
+          {
+            comparison.map((row) => (
+              <Table.Row class="border-border hover:bg-transparent">
+                <Table.Head scope="row" class="h-14 px-0 font-semibold whitespace-normal">
+                  {row.feature}
+                </Table.Head>
+                {row.cells.map((cell) => (
+                  <Table.Cell class="h-14 px-1.5 whitespace-normal sm:px-3">
+                    {cell === true && (
+                      <>
+                        <Check class="size-5" strokeWidth={2.5} aria-hidden="true" />
+                        <span class="sr-only">Yes</span>
+                      </>
+                    )}
+                    {cell === false && (
+                      <>
+                        <Minus class="size-5 text-muted-foreground" aria-hidden="true" />
+                        <span class="sr-only">No</span>
+                      </>
+                    )}
+                    {typeof cell === 'string' && cell}
+                  </Table.Cell>
+                ))}
+              </Table.Row>
+            ))
+          }
+        </Table.Body>
+      </Table.Root>
+    </div>
+  </section>
+
+  <Separator />
+  <section aria-labelledby="pricing-faq-heading" class="py-[72px]">
+    <div class="wrap">
+      <h2 id="pricing-faq-heading" class="heading reveal mb-8">Questions.</h2>
+      <div class="max-w-[760px]">
+        <FaqAccordion items={pricingFaqs} name="pricing" client:visible />
+      </div>
+    </div>
+  </section>
+</Base>

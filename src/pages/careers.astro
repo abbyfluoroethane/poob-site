@@ -1,0 +1,42 @@
+---
+import Base from '@/layouts/Base.astro';
+import { Button } from '@/components/ui/button';
+import { Separator } from '@/components/ui/separator';
+import PageHero from '@/components/PageHero.astro';
+import { roles } from '@/data/site';
+import { href } from '@/lib/url';
+
+const apply = `${href('/')}#get`;
+---
+
+<Base title="Careers" description="Stop hiring. poob has it for you. Also, we're hiring.">
+  <PageHero>
+    <Fragment slot="title">Stop hiring.<br /><span class="serif-accent">We're hiring.</span></Fragment>
+    poob has it for you. Also, we're hiring.
+  </PageHero>
+
+  <Separator />
+  <section class="py-[72px]">
+    <div class="wrap">
+      <h2 class="heading mb-8">Open roles.</h2>
+      <ul class="border-t border-border">
+        {
+          roles.map((role) => (
+            <li class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-b border-border py-5">
+              <div class="flex flex-col gap-1.5">
+                <h3 class="subheading">{role.title}</h3>
+                <p class="text-[15px] text-muted-foreground">
+                  {role.team}. {role.place}.
+                </p>
+              </div>
+              <Button variant="outline" href={apply}>
+                Apply<span class="sr-only">, {role.title}</span>
+              </Button>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="mt-8 text-muted-foreground">{roles.length} roles. 1 poob.</p>
+    </div>
+  </section>
+</Base>

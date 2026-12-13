@@ -1,0 +1,26 @@
+---
+import ArrowRight from '@lucide/svelte/icons/arrow-right';
+import { Badge } from '@/components/ui/badge';
+import * as Card from '@/components/ui/card';
+
+const teams = ['Every workflow', 'Every team', 'Your agents'];
+---
+
+<Card.Root>
+  <Card.Content class="gap-0">
+    <ul>
+      {
+        teams.map((team) => (
+          <li class="flex min-h-[68px] items-center justify-between gap-4 border-b border-border last:border-b-0">
+            <span class="text-lg font-semibold tracking-[-0.02em]">{team}</span>
+            <span class="flex items-center gap-3">
+              <ArrowRight class="size-5 text-muted-foreground" aria-hidden="true" />
+              <span class="sr-only">is now</span>
+              <Badge class="min-h-9 px-4 text-[15px] font-bold tracking-[-0.04em]">poob</Badge>
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+  </Card.Content>
+</Card.Root>

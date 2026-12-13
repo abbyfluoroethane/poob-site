@@ -1,0 +1,35 @@
+---
+import LogoSet from '@/components/LogoSet.astro';
+
+interface Props {
+  class?: string;
+  style?: string;
+}
+
+const { class: className, style } = Astro.props;
+
+// Four sets. The row moves by two sets, then starts again without a jump.
+const copies = [0, 1, 2, 3];
+---
+
+<div id="trusted" role="group" aria-labelledby="trusted-label" class:list={['flex shrink-0 flex-col items-center gap-3', className]} style={style}>
+  <p id="trusted-label" class="label">Trusted by teams at</p>
+  <div class="w-full overflow-hidden">
+    <!-- With motion off, the row is one set, centered. -->
+    <div class="marquee motion-reduce:w-full motion-reduce:justify-center">
+      {
+        copies.map((copy) => (
+          <ul
+            aria-hidden={copy > 0 ? 'true' : undefined}
+            class:list={[
+              'flex shrink-0 items-center gap-x-16 pr-16 text-muted-foreground motion-reduce:w-full motion-reduce:shrink motion-reduce:flex-wrap motion-reduce:justify-center motion-reduce:gap-y-3 motion-reduce:px-6',
+              copy > 0 && 'motion-reduce:hidden',
+            ]}
+          >
+            <LogoSet copy={copy > 0} />
+          </ul>
+        ))
+      }
+    </div>
+  </div>
+</div>

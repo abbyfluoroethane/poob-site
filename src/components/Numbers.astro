@@ -1,0 +1,38 @@
+---
+import { numbers } from '@/data/site';
+import { href } from '@/lib/url';
+---
+
+<ul
+  class:list={[
+    'reveal grid gap-x-5 gap-y-10 text-center',
+    numbers.length === 2 ? 'mx-auto max-w-[760px] md:grid-cols-2' : 'md:grid-cols-3',
+  ]}
+>
+  {
+    numbers.map((number) => {
+      // A number with a page behind it is one link, so the touch target is large.
+      const Tag = number.path ? 'a' : 'div';
+      return (
+        <li>
+          <Tag
+            href={number.path ? href(number.path) : undefined}
+            class="group flex flex-col items-center no-underline"
+          >
+            <span class="text-[clamp(44px,7vw,84px)] font-bold leading-none tracking-[-0.055em]">
+              {number.value}
+            </span>
+            <span
+              class:list={[
+                'text-[15px] text-muted-foreground',
+                number.path && 'underline-offset-4 group-hover:underline',
+              ]}
+            >
+              {number.label}
+            </span>
+          </Tag>
+        </li>
+      );
+    })
+  }
+</ul>

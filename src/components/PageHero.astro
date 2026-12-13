@@ -1,0 +1,30 @@
+---
+/**
+ * The top of a page that is not the home page. Left aligned.
+ * The parts fade up one after the other on load.
+ */
+interface Props {
+  /** A small line above the title, for example a date. */
+  eyebrow?: string;
+}
+
+const { eyebrow } = Astro.props;
+---
+
+<section class="wrap flex flex-col items-start gap-6 pb-[72px] pt-[72px] md:pt-[88px]">
+  {eyebrow && <p class="label fade-in">{eyebrow}</p>}
+  <h1 class="display fade-up" style="--delay: 60ms"><slot name="title" /></h1>
+  <p
+    class="fade-up max-w-[560px] text-[clamp(17px,2vw,20px)] text-muted-foreground"
+    style="--delay: 180ms"
+  >
+    <slot />
+  </p>
+  {
+    Astro.slots.has('actions') && (
+      <div class="fade-up flex flex-wrap gap-3" style="--delay: 300ms">
+        <slot name="actions" />
+      </div>
+    )
+  }
+</section>

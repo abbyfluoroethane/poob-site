@@ -1,0 +1,13 @@
+---
+import ShieldCheck from '@lucide/svelte/icons/shield-check';
+import { Badge } from '@/components/ui/badge';
+import * as Card from '@/components/ui/card';
+---
+
+<Card.Root>
+  <Card.Content class="items-start gap-6">
+    <ShieldCheck class="size-14" strokeWidth={1.5} aria-hidden="true" />
+    <p class="text-[clamp(56px,8vw,96px)] font-bold leading-[0.9] tracking-[-0.055em]">SOC 2</p>
+    <Badge variant="outline" class="text-foreground">Compliant.</Badge>
+  </Card.Content>
+</Card.Root>

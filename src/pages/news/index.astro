@@ -1,0 +1,44 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/PageHero.astro';
+import { Separator } from '@/components/ui/separator';
+import { formatDate, getNews, newsPath } from '@/lib/news';
+import { href } from '@/lib/url';
+
+const posts = await getNews();
+---
+
+<Base title="News" description="News from poob. poob has it for you.">
+  <PageHero>
+    <Fragment slot="title">News.<br /><span class="serif-accent">It's on poob.</span></Fragment>
+    poob has news. poob has it for you.
+  </PageHero>
+
+  <Separator />
+  <section class="py-[72px]">
+    <div class="wrap">
+      <ul class="border-t border-border">
+        {
+          posts.map((post) => (
+            <li class="border-b border-border">
+              <a
+                href={href(newsPath(post.id))}
+                class="group grid gap-x-8 gap-y-2 py-7 no-underline md:grid-cols-[200px_minmax(0,1fr)]"
+              >
+                <time datetime={post.data.date.toISOString()} class="pt-1.5 text-[15px] text-muted-foreground">
+                  {formatDate(post.data.date)}
+                </time>
+                <div class="flex flex-col gap-2">
+                  <h2 class="text-[clamp(26px,3.6vw,40px)] font-bold leading-[1.05] tracking-[-0.04em] underline-offset-4 group-hover:underline">
+                    {post.data.title}
+                  </h2>
+                  <p class="text-muted-foreground">{post.data.summary}</p>
+                </div>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</Base>

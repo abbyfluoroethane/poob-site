@@ -1,0 +1,78 @@
+---
+import Base from '@/layouts/Base.astro';
+import Numbers from '@/components/Numbers.astro';
+import PageHero from '@/components/PageHero.astro';
+import Agents from '@/components/product/Agents.astro';
+import Compliance from '@/components/product/Compliance.astro';
+import Team from '@/components/product/Team.astro';
+import Terminal from '@/components/product/Terminal.astro';
+import { Button } from '@/components/ui/button';
+import { Separator } from '@/components/ui/separator';
+import { href } from '@/lib/url';
+
+// Each row has a headline, a line and a picture. The picture changes sides.
+const rows = [
+  {
+    id: 'agents',
+    title: 'Your agents, but poob.',
+    body: 'Every workflow. Every team. One poob.',
+    visual: Agents,
+  },
+  {
+    id: 'build',
+    title: 'You can just build things.',
+    body: "It's on poob.",
+    visual: Terminal,
+  },
+  {
+    id: 'founders',
+    title: 'Built for founders.',
+    body: 'Stop hiring. poob has it for you.',
+    visual: Team,
+  },
+  {
+    id: 'compliance',
+    title: 'poob is SOC 2 compliant.',
+    body: 'Backed by poob.',
+    visual: Compliance,
+  },
+];
+---
+
+<Base title="Product" description="The poob for everything. Every workflow. Every team. One poob.">
+  <PageHero>
+    <Fragment slot="title">The poob for<br /><span class="serif-accent">everything.</span></Fragment>
+    Every workflow. Every team. One poob. poob has it for you.
+    <Fragment slot="actions">
+      <Button variant="brand" size="lg" href="#get">Go Founder Mode</Button>
+      <Button variant="outline" size="lg" href={href('/pricing/')}>Talk to sales</Button>
+    </Fragment>
+  </PageHero>
+
+  {
+    rows.map((row, index) => (
+      <>
+        <Separator />
+        <section id={row.id} aria-labelledby={`${row.id}-heading`} class="py-[72px] md:py-24">
+          <div class="wrap reveal grid items-center gap-x-16 gap-y-10 md:grid-cols-2">
+            <div class:list={['flex flex-col gap-4', index % 2 === 1 && 'md:order-2']}>
+              <h2 id={`${row.id}-heading`} class="heading">
+                {row.title}
+              </h2>
+              <p class="max-w-[440px] text-[clamp(17px,2vw,20px)] text-muted-foreground">{row.body}</p>
+            </div>
+            <row.visual />
+          </div>
+        </section>
+      </>
+    ))
+  }
+
+  <Separator />
+  <section aria-labelledby="numbers-heading" class="py-[72px]">
+    <div class="wrap">
+      <h2 id="numbers-heading" class="sr-only">Numbers</h2>
+      <Numbers />
+    </div>
+  </section>
+</Base>

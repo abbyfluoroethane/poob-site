@@ -1,0 +1,18 @@
+---
+import Base from '@/layouts/Base.astro';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { href } from '@/lib/url';
+---
+
+<Base title="Not found" description="It's not here. It's on poob." index={false}>
+  <section class="wrap flex flex-col items-center gap-6 py-[88px] text-center">
+    <Badge variant="outline">404</Badge>
+    <h1 class="display">
+      It's not here.<br /><span class="serif-accent">It's on poob.</span>
+    </h1>
+    <div class="flex flex-wrap justify-center gap-3">
+      <Button variant="brand" size="lg" href={href('/')}>Get poob</Button>
+    </div>
+  </section>
+</Base>

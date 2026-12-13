@@ -1,0 +1,68 @@
+---
+import MobileNav from '@/components/MobileNav.svelte';
+import ThemeToggle from '@/components/ThemeToggle.astro';
+import { Button } from '@/components/ui/button';
+import { nav } from '@/data/site';
+import { href } from '@/lib/url';
+
+const home = href('/');
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+const links = nav.map((item) => ({
+  label: item.label,
+  href: href(item.path),
+  current: path.startsWith(href(item.path)),
+}));
+---
+
+<!--
+  The header stays at the top. It gets a border when the page has scrolled.
+  Each page has the signup band at #get, so "Get poob" stays on the page.
+-->
+<header
+  data-header
+  class="sticky top-0 z-40 border-b border-transparent bg-background transition-colors duration-150 data-[scrolled]:border-border"
+>
+  <nav aria-label="Main" class="wrap flex h-[var(--header-height)] items-center justify-between gap-4">
+    <a
+      href={home}
+      class="wordmark inline-flex min-h-11 items-center text-[30px] no-underline"
+      aria-label="poob, home"
+    >
+      poob
+    </a>
+
+    <ul class="ml-auto hidden items-center gap-1 text-[15px] font-medium md:flex">
+      {
+        links.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              aria-current={link.current ? 'page' : undefined}
+              class="inline-flex min-h-11 items-center rounded-full px-3.5 no-underline transition-colors duration-150 hover:bg-muted aria-[current=page]:bg-muted"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="flex items-center gap-2 md:gap-3">
+      <ThemeToggle />
+      <Button href="#get" class="max-[380px]:hidden">Get poob</Button>
+      <div class="md:hidden">
+        <MobileNav links={links} cta="#get" client:media="(max-width: 51.24rem)" />
+      </div>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]');
+
+  if (header) {
+    const update = () => header.toggleAttribute('data-scrolled', window.scrollY > 8);
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+  }
+</script>

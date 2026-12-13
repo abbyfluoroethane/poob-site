@@ -1,0 +1,35 @@
+---
+import * as Card from '@/components/ui/card';
+
+const lines = [
+  { command: 'poob', output: 'poob has it for you.' },
+  { command: 'poob --where', output: "It's on poob." },
+  { command: 'poob --soc2', output: 'poob is SOC 2 compliant.' },
+];
+---
+
+<!-- A terminal. It is Founder Black in the two themes. -->
+<Card.Root class="gap-0 bg-founder-black py-0 text-oat-milk" aria-label="A terminal that runs poob" role="img">
+  <div class="flex items-center gap-2 border-b border-oat-milk/15 px-5 py-3.5" aria-hidden="true">
+    <span class="size-3 rounded-full bg-oat-milk/25"></span>
+    <span class="size-3 rounded-full bg-oat-milk/25"></span>
+    <span class="size-3 rounded-full bg-oat-milk/25"></span>
+    <span class="ml-2 text-[13px] font-medium text-oat-milk/60">poob.sh</span>
+  </div>
+  <Card.Content class="gap-0 py-6 font-mono text-[15px] leading-8 [--card-spacing:--spacing(6)]" aria-hidden="true">
+    {
+      lines.map((line) => (
+        <>
+          <p>
+            <span class="text-oat-milk/50">$</span> {line.command}
+          </p>
+          <p class="text-oat-milk/70">{line.output}</p>
+        </>
+      ))
+    }
+    <p class="flex items-center gap-[1ch]">
+      <span class="text-oat-milk/50">$</span>
+      <span class="blink inline-block h-[1.15em] w-[0.6em] bg-brand"></span>
+    </p>
+  </Card.Content>
+</Card.Root>
