@@ -42,6 +42,7 @@ const shareImage = absolute('/og.png', Astro.site);
     <meta property="og:image" content={shareImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
     <meta property="og:image:alt" content="poob has it for you." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
@@ -52,7 +53,12 @@ const shareImage = absolute('/og.png', Astro.site);
     <link rel="icon" href={href('/favicon.png')} type="image/png" sizes="48x48" />
     <link rel="apple-touch-icon" href={href('/apple-touch-icon.png')} />
     <link rel="sitemap" href={href('/sitemap-index.xml')} />
-    <meta name="theme-color" content="#FAFAF7" />
+    <!--
+      The static value is Runway. Link previews (Discord, Slack) read it for
+      the accent of the embed. In a browser, the theme script below sets it to
+      the page color before the first paint.
+    -->
+    <meta name="theme-color" content="#FF5A1F" />
 
     <Font cssVariable="--font-inter-tight" preload />
     <Font cssVariable="--font-instrument-serif" preload />
